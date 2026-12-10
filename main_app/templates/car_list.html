@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Car List</h1>
+
+{% for one_car in cars  %}
+<h2>{{one_car.brand_name}}</h2>
+<a href="/cars/{{one_car.id}}">View Details</a>
+{% endfor %}
+{% endblock content %}

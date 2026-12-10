@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Seller Details</h1>
+
+    <p>Name: {{seller.seller_name}}</p>
+
+    <p>Price: {{seller.selling_price}}</p>
+
+    {% if seller.is_available %}
+    <p>This Car is currently available for sale.</p>
+
+    {% else %}
+
+    <p>Sorry, this car is no longer available for sale.</p>
+
+    {% endif %}
+
+    
+
+    <a href="/sellers/{{seller.id}}/edit">Edit Seller Details</a>
+
+
+    <form method='post' action="/sellers/{{seller.id}}/delete/">
+    {% csrf_token %}
+    <button>Delete Seller</button>
+ </form>
+
+
+
+{% endblock content %}

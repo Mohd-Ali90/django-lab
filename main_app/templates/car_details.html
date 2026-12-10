@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Car Details</h1>
+
+<h2>Car Brand Name:{{car.brand_name}}</h2>
+
+<p>Model Year:{{car.model_year}}</p>
+
+
+
+<a href="/cars/{{car.id}}/edit">Edit Car Entry</a>
+
+ <form action="/cars/{{car.id}}/delete">
+    {% csrf_token %}
+    <button>Delete Car</button>
+ </form>
+
+{% for one_seller in car.cars_sold.all %}
+  <h2>{{ one_seller.seller_name }}</h2>
+  <a href="/sellers/{{ one_seller.id }}/">See Seller Details</a>
+{% empty %}
+  <p>No sellers listed for this car.</p>
+{% endfor %}
+
+
+{% endblock content %}

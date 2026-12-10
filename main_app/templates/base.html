@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <nav>
+        <a href="/">Homepage</a>
+        {% if user.is_authenticated %}
+        <a href="/cars">List Cars</a>
+        <a href="/sellers">List Sellers</a>
+        <a href="/cars/create">Create A New Car Entry</a>
+        <a href="/sellers/create">Create A New Seller</a>
+         <span>{{user.username}}</span>
+        <form action="/auth/logout/" method="post">
+            {% csrf_token %}
+            <button>Logout</button>     
+        </form>
+         {% else %}
+         <a href="/auth/signup">Signup</a>
+         <a href="/auth/login">Login</a>
+        {% endif %}
+    </nav>
+
+
+    {% block content %}
+    {% endblock content %}
+    
+</body>
+</html>

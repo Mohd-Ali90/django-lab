@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>All Sellers</h1>
+    {% for one_seller in sellers %}
+        <h2>Name: {{one_seller.seller_name}}</h2>
+        <p>Price: {{one_seller.selling_price}}</p>
+        <p>Car: {{one_seller.car.brand_name}} </p>
+        <a href="/sellers/{{one_seller.id}}">See Seller Details</a>
+
+        {%empty %}
+
+        <p>No sellers at the moment.</p>
+    {% endfor %}
+{% endblock content %}

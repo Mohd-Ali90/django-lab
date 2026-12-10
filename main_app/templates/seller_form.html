@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>{{ form.instance.pk|yesno:"Update,Create" }} Seller</h1>
+
+    <form method='post'>
+        {% csrf_token %}
+        {{form}}
+          {% if form.instance.id %}
+    <button>Edit</button>
+    {% else %}
+    <button>Create</button>
+    {% endif %}
+    </form>
+{% endblock content %}
